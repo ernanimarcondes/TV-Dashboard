@@ -7,7 +7,6 @@ import android.os.Handler;
 import android.os.Looper;
 import org.json.*;
 import org.w3c.dom.*;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -133,9 +132,7 @@ final class DashboardData {
         int from=Math.max(0,Math.min(favorite-1,all.size()-3));return new ArrayList<>(all.subList(from,Math.min(from+3,all.size())));
     }
     private List<Video> parseVideos(String body)throws Exception{
-        DocumentBuilderFactory f=DocumentBuilderFactory.newInstance();f.setNamespaceAware(true);
-        f.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);f.setExpandEntityReferences(false);
-        Document doc=f.newDocumentBuilder().parse(new ByteArrayInputStream(body.getBytes("UTF-8")));NodeList entries=doc.getElementsByTagNameNS("http://www.w3.org/2005/Atom","entry");List<Video> out=new ArrayList<>();
+        Document doc=PublicFeedXml.parse(body);NodeList entries=doc.getElementsByTagNameNS("http://www.w3.org/2005/Atom","entry");List<Video> out=new ArrayList<>();
         for(int i=0;i<Math.min(4,entries.getLength());i++){Element e=(Element)entries.item(i);String id=e.getElementsByTagNameNS("http://www.youtube.com/xml/schemas/2015","videoId").item(0).getTextContent();String title=e.getElementsByTagNameNS("http://www.w3.org/2005/Atom","title").item(0).getTextContent();out.add(new Video(id,title));}
         if(out.isEmpty())throw new IOException("empty feed");return out;
     }

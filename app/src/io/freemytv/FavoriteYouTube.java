@@ -5,7 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import org.json.*;
 import org.w3c.dom.*;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.*;
 import java.net.*;
 import java.time.Instant;
@@ -56,13 +55,12 @@ final class FavoriteYouTube {
         });
     }
     private List<DashboardData.Video> parse(String body)throws Exception{
-        DocumentBuilderFactory factory=DocumentBuilderFactory.newInstance();factory.setNamespaceAware(true);factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);factory.setExpandEntityReferences(false);
-        Document doc=factory.newDocumentBuilder().parse(new ByteArrayInputStream(body.getBytes("UTF-8")));
+        Document doc=PublicFeedXml.parse(body);
         NodeList entries=doc.getElementsByTagNameNS("http://www.w3.org/2005/Atom","entry");List<DashboardData.Video> out=new ArrayList<>();
         for(int i=0;i<Math.min(6,entries.getLength());i++){
             Element e=(Element)entries.item(i);String id=value(e,"http://www.youtube.com/xml/schemas/2015","videoId"),title=value(e,"http://www.w3.org/2005/Atom","title"),published=value(e,"http://www.w3.org/2005/Atom","published");
             Element author=(Element)e.getElementsByTagNameNS("http://www.w3.org/2005/Atom","author").item(0);String channel=author==null?"YouTube":value(author,"http://www.w3.org/2005/Atom","name");
-            if(!id.matches("[\\w-]{11}"))continue;out.add(new DashboardData.Video(id,title,channel,Instant.parse(published).toEpochMilli()));
+            if(!id.matches("[\\w-]{11}"))continue;out.add(new DashboardData.Video(id,title,channel,PublicFeedXml.publishedAt(published)));
         }
         if(out.isEmpty())throw new IOException("empty feed");return out;
     }

@@ -4,6 +4,13 @@ Uma tela inicial para Android TV, com fundo preto, cartões em grafite, rosa e r
 
 > **Baseado no [Free My TV, de simbasjungles e seus colaboradores](https://github.com/simbasjungles/free-my-tv).** Este projeto adapta a interface Android e mantém a infraestrutura de instalação, alternância da tela inicial e recuperação do projeto original. A licença MIT original está preservada em [LICENSE](LICENSE).
 
+## Correções 1.6.1
+
+- Corrigida a leitura dos feeds públicos do YouTube no Android 11, incluindo XML e datas com fuso horário.
+- Títulos dos vídeos preservam palavras inteiras na quebra de linha.
+- A janela Sobre mostra a versão instalada e os créditos atualizados.
+- Configurações de canais, contas e chaves pessoais continuam fora da distribuição pública.
+
 ## O painel
 
 - Palmeiras e Boston Celtics: próximo jogo, escudos e um recorte da classificação.
